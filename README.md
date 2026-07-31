@@ -11,6 +11,7 @@ A mobile-first Progressive Web App for coordinating Chiara's bachelorette weeken
 - **Shared packing list** with self-assign and pack animations
 - **Cost splitting** with auto-calculated balances
 - **PWA** — installable, offline schedule cache, push notification hooks
+- **⚜️ The Council** (`/council`) — a hidden AI board of advisors: 12 philosophers & mentors (Marcus Aurelius, Nietzsche, Maya Angelou, Alan Watts…) who counsel you in their own voices, plus a Scribe who synthesizes where they agree, clash, and what to do first
 
 ## Quick start (demo mode)
 
@@ -25,6 +26,20 @@ Open the app and join with:
 - **Invite code:** `CHIARA710`
 - **PIN:** `2626`
 - Pick your name from the guest list
+
+## The Council (AI board of advisors)
+
+Open `/council` (no invite code needed — it lives outside the party's join gate). Paste your
+[Anthropic API key](https://platform.claude.com/) once; it's stored only in your browser's
+localStorage and every request goes directly from your device to the Claude API — there is no
+middleman server.
+
+- Pick up to 6 advisors to seat at the table, ask a real question, and each answers in parallel
+  in their authentic voice, grounded in their published works.
+- Advisors remember their own prior counsel within a session, so follow-ups work.
+- After a round, the **Scribe** can synthesize: where the council agrees, where it pulls apart,
+  and one concrete first step.
+- Default model is Claude Opus 5 (switchable to Sonnet 5 or Haiku 4.5 in settings).
 
 ## Production setup (Supabase)
 

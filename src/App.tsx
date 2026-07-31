@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { TripProvider } from '@/context/TripContext'
 import { getSession } from '@/lib/storage'
@@ -12,6 +13,8 @@ import SettingsPage from '@/pages/SettingsPage'
 import AppLayout from '@/components/layout/AppLayout'
 import SwirlBackground from '@/components/layout/SwirlBackground'
 
+const CouncilPage = lazy(() => import('@/pages/CouncilPage'))
+
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const session = getSession()
   if (!session) return <Navigate to="/join" replace />
@@ -25,6 +28,14 @@ export default function App() {
       <Routes>
         <Route path="/join" element={<JoinPage />} />
         <Route path="/join/:code" element={<JoinPage />} />
+        <Route
+          path="/council"
+          element={
+            <Suspense fallback={null}>
+              <CouncilPage />
+            </Suspense>
+          }
+        />
         <Route
           path="/*"
           element={
