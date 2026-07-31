@@ -7,6 +7,7 @@ import SchedulePage from '@/pages/SchedulePage'
 import EventPage from '@/pages/EventPage'
 import FeedPage from '@/pages/FeedPage'
 import PackingPage from '@/pages/PackingPage'
+import BoatPage from '@/pages/BoatPage'
 import ExpensesPage from '@/pages/ExpensesPage'
 import SettingsPage from '@/pages/SettingsPage'
 import AppLayout from '@/components/layout/AppLayout'
@@ -37,6 +38,7 @@ export default function App() {
                   <Route path="/feed" element={<FeedPage />} />
                   <Route path="/updates" element={<Navigate to="/feed" replace />} />
                   <Route path="/packing" element={<PackingPage />} />
+                  <Route path="/boat" element={<BoatPage />} />
                   <Route path="/expenses" element={<ExpensesPage />} />
                   <Route path="/settings" element={<SettingsPage />} />
                   <Route path="*" element={<Navigate to="/" replace />} />

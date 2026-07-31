@@ -1,5 +1,9 @@
-const CACHE = 'chiara-bach-v1'
+const CACHE = 'chiara-bach-v2'
+const TILE_CACHE = 'chiara-bach-tiles-v1'
+const MAX_TILES = 400
 const ASSETS = ['/', '/index.html', '/icons/icon.svg']
+
+const TILE_HOSTS = ['tile.openstreetmap.org', 'tiles.openseamap.org']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -10,13 +14,44 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))),
+      Promise.all(
+        keys.filter((k) => k !== CACHE && k !== TILE_CACHE).map((k) => caches.delete(k)),
+      ),
     ).then(() => self.clients.claim()),
   )
 })
 
+async function trimCache(name, maxEntries) {
+  const cache = await caches.open(name)
+  const keys = await cache.keys()
+  if (keys.length > maxEntries) {
+    await Promise.all(keys.slice(0, keys.length - maxEntries).map((k) => cache.delete(k)))
+  }
+}
+
+// Map tiles: cache-first so the chart keeps rendering offshore with no signal,
+// and previously viewed areas don't re-download.
+async function tileStrategy(request) {
+  const cache = await caches.open(TILE_CACHE)
+  const cached = await cache.match(request)
+  if (cached) return cached
+  const response = await fetch(request)
+  if (response.ok || response.type === 'opaque') {
+    cache.put(request, response.clone())
+    trimCache(TILE_CACHE, MAX_TILES)
+  }
+  return response
+}
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return
+  const url = new URL(event.request.url)
+
+  if (TILE_HOSTS.some((host) => url.hostname.endsWith(host))) {
+    event.respondWith(tileStrategy(event.request))
+    return
+  }
+
   event.respondWith(
     fetch(event.request)
       .then((response) => {

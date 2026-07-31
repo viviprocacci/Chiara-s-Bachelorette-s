@@ -1,10 +1,11 @@
 import { NavLink } from 'react-router-dom'
-import { Home, Calendar, Camera, Luggage, DollarSign } from 'lucide-react'
+import { Home, Calendar, Camera, Luggage, DollarSign, Sailboat } from 'lucide-react'
 import { useTrip } from '@/context/TripContext'
 
 const navItems = [
   { to: '/', icon: Home, label: 'Home' },
   { to: '/schedule', icon: Calendar, label: 'Schedule' },
+  { to: '/boat', icon: Sailboat, label: 'Boat' },
   { to: '/feed', icon: Camera, label: 'Feed' },
   { to: '/packing', icon: Luggage, label: 'Packing' },
   { to: '/expenses', icon: DollarSign, label: 'Split' },
@@ -28,7 +29,7 @@ export default function BottomNav() {
             to={to}
             end={to === '/'}
             className={({ isActive }) =>
-              `relative flex flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-[10px] font-medium transition-colors ${
+              `relative flex flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-[10px] font-medium transition-colors ${
                 isActive ? 'text-[var(--palette-accent)]' : 'text-[var(--palette-text-muted)]'
               }`
             }

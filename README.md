@@ -8,6 +8,10 @@ A mobile-first Progressive Web App for coordinating Chiara's bachelorette weeken
 - **RSVP check-ins** — I'm in / Running late / Skipping with confetti, sparkles, haptics & sounds
 - **Chaos Mode** — amplified celebrations for boat day & club night
 - **Live updates feed** with schedule-change announcements & arrival pings
+- **Boat Day navigation** — live GPS chart plotter (OpenSeaMap nautical overlay), tap-to-route
+  waypoints with distance/bearing/ETA, speed & heading HUD, breadcrumb track, one-tap courses to
+  caldera stops, marine weather (wind, waves, sea temp via Open-Meteo) and tide predictions with
+  a 48h sea-level curve — all cached for offline use on the water
 - **Shared packing list** with self-assign and pack animations
 - **Cost splitting** with auto-calculated balances
 - **PWA** — installable, offline schedule cache, push notification hooks
