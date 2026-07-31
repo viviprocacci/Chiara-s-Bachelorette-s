@@ -1,124 +1,68 @@
 import type {
-
   Announcement,
-
   CheckIn,
-
   Day,
-
   Event,
-
   Expense,
-
   FeedPost,
   FeedPostComment,
-
   PackingItem,
-
   Trip,
-
   TripMember,
-
 } from '@/types'
+import { tripConfig } from '@/config/trip'
 import { DEFAULT_PACKING_ITEMS } from '@/lib/packing-defaults'
 
+export const DEMO_INVITE_CODE = tripConfig.demo.inviteCode
 
+export const DEMO_PIN = tripConfig.demo.pin
 
-export const DEMO_INVITE_CODE = 'CHIARA710'
-
-export const DEMO_PIN = '2626'
-
-export const DEMO_STATE_KEY = 'chiara_bach_demo_state_v4'
-
-
+export const DEMO_STATE_KEY = `${tripConfig.storagePrefix}_demo_state_v4`
 
 export const demoTrip: Trip = {
-
   id: 'demo-trip-1',
-
-  name: "Chiara's Bachelorette",
-
-  start_date: '2026-07-10',
-
-  end_date: '2026-07-12',
-
+  name: tripConfig.appName,
+  start_date: tripConfig.demo.startDate,
+  end_date: tripConfig.demo.endDate,
   invite_code: DEMO_INVITE_CODE,
-
   pin_hash: DEMO_PIN,
-
-  default_theme: 'prosecco_pink',
-
+  default_theme: tripConfig.defaultPaletteKey,
   created_at: new Date().toISOString(),
-
 }
 
+export const demoMembers: TripMember[] = tripConfig.demo.members.map((m, i) => ({
+  id: `m${i + 1}`,
+  trip_id: demoTrip.id,
+  auth_uid: '',
+  display_name: m.name,
+  role: m.role,
+  avatar_color: m.color,
+  venmo_username: null,
+  created_at: new Date().toISOString(),
+}))
 
+export const demoDays: Day[] = tripConfig.demo.days.map((d, i) => ({
+  id: `d${i + 1}`,
+  trip_id: demoTrip.id,
+  date: d.date,
+  label: d.label,
+  palette_key: d.paletteKey,
+  sort_order: i,
+}))
 
-export const demoMembers: TripMember[] = [
-
-  { id: 'm1', trip_id: demoTrip.id, auth_uid: '', display_name: 'Chiara', role: 'organizer', avatar_color: '#E8A0BF', venmo_username: null, created_at: new Date().toISOString() },
-
-  { id: 'm2', trip_id: demoTrip.id, auth_uid: '', display_name: 'Saoirse', role: 'guest', avatar_color: '#3BA4BC', venmo_username: null, created_at: new Date().toISOString() },
-
-  { id: 'm3', trip_id: demoTrip.id, auth_uid: '', display_name: 'Lauren', role: 'guest', avatar_color: '#D4AF37', venmo_username: null, created_at: new Date().toISOString() },
-
-  { id: 'm4', trip_id: demoTrip.id, auth_uid: '', display_name: 'Vivian', role: 'guest', avatar_color: '#6B5B95', venmo_username: null, created_at: new Date().toISOString() },
-
-  { id: 'm5', trip_id: demoTrip.id, auth_uid: '', display_name: 'Victoria', role: 'guest', avatar_color: '#E8652B', venmo_username: null, created_at: new Date().toISOString() },
-
-  { id: 'm6', trip_id: demoTrip.id, auth_uid: '', display_name: 'Hannah', role: 'guest', avatar_color: '#7B9ACC', venmo_username: null, created_at: new Date().toISOString() },
-
-  { id: 'm7', trip_id: demoTrip.id, auth_uid: '', display_name: 'Abby', role: 'guest', avatar_color: '#C9956B', venmo_username: null, created_at: new Date().toISOString() },
-
-  { id: 'm8', trip_id: demoTrip.id, auth_uid: '', display_name: 'Makayla', role: 'guest', avatar_color: '#F5C6D0', venmo_username: null, created_at: new Date().toISOString() },
-
-  { id: 'm9', trip_id: demoTrip.id, auth_uid: '', display_name: 'Liz', role: 'guest', avatar_color: '#A8E0EE', venmo_username: null, created_at: new Date().toISOString() },
-
-]
-
-
-
-export const demoDays: Day[] = [
-
-  { id: 'd1', trip_id: demoTrip.id, date: '2026-07-10', label: 'Friday', palette_key: 'prosecco_pink', sort_order: 0 },
-
-  { id: 'd2', trip_id: demoTrip.id, date: '2026-07-11', label: 'Saturday', palette_key: 'mamma_mia_blue', sort_order: 1 },
-
-  { id: 'd3', trip_id: demoTrip.id, date: '2026-07-12', label: 'Sunday', palette_key: 'aperol_sunset', sort_order: 2 },
-
-]
-
-
-
-export const demoEvents: Event[] = [
-
-  { id: 'e1', day_id: 'd1', title: 'Airbnb Check-in', event_type: 'other', start_time: '11:00', end_time: '12:00', location: '433 46th St, West Palm Beach, FL', notes: 'Drop bags, pool-ready', sort_order: 0 },
-
-  { id: 'e2', day_id: 'd1', title: 'Pool Day', event_type: 'other', start_time: '12:00', end_time: '18:00', location: 'Airbnb pool', notes: 'Swim / cover-ups — chill vibes', sort_order: 1 },
-
-  { id: 'e3', day_id: 'd1', title: "PJ's & Prosecco Night", event_type: 'dinner', start_time: '19:00', end_time: '22:00', location: '433 46th St, West Palm Beach, FL', notes: 'Any shade of pink pajamas — champagne & prosecco', sort_order: 2 },
-
-  { id: 'e4', day_id: 'd2', title: 'Super Trouper Sculpt', event_type: 'pilates', start_time: '08:00', end_time: '09:00', location: 'TBD — West Palm Beach', notes: 'Any shade of blue workout set', sort_order: 0 },
-
-  { id: 'e5', day_id: 'd2', title: 'Boat Rental', event_type: 'boat', start_time: '10:00', end_time: '15:00', location: 'TBD — West Palm Beach Marina', notes: 'Blue bikini + linen coverup (Santorini / Mamma Mia)', sort_order: 1 },
-
-  { id: 'e6', day_id: 'd2', title: 'Happy Hour & Appetizers', event_type: 'dinner', start_time: '16:00', end_time: '18:00', location: 'TBD — Downtown WPB', notes: 'Casual chic — blue tones', sort_order: 2 },
-
-  { id: 'e7', day_id: 'd2', title: 'Dinner Downtown', event_type: 'dinner', start_time: '21:00', end_time: '22:30', location: 'TBD — Downtown WPB', notes: 'Any shade of blue dress', sort_order: 3 },
-
-  { id: 'e8', day_id: 'd2', title: 'Bar Hopping', event_type: 'club', start_time: '22:30', end_time: '01:00', location: 'Clematis Street / Downtown WPB', notes: 'Blue dress', sort_order: 4 },
-
-  { id: 'e9', day_id: 'd3', title: 'Brunch', event_type: 'brunch', start_time: '11:00', end_time: '12:30', location: 'TBD — West Palm Beach', notes: 'Sunset satin — pinks, yellows, oranges', sort_order: 0 },
-
-  { id: 'e10', day_id: 'd3', title: 'Shopping & Strolling', event_type: 'other', start_time: '12:30', end_time: '16:00', location: 'Worth Ave / CityPlace area', notes: 'Aperol spritz & sunshine bombshell', sort_order: 1 },
-
-]
-
-
+export const demoEvents: Event[] = tripConfig.demo.events.map((e, i) => ({
+  id: `e${i + 1}`,
+  day_id: `d${e.day + 1}`,
+  title: e.title,
+  event_type: e.type,
+  start_time: e.start,
+  end_time: e.end,
+  location: e.location,
+  notes: e.notes,
+  sort_order: tripConfig.demo.events.slice(0, i).filter((prev) => prev.day === e.day).length,
+}))
 
 export const demoAnnouncements: Announcement[] = []
-
-
 
 export const demoPackingItems: PackingItem[] = DEFAULT_PACKING_ITEMS.map((item, index) => ({
   id: `p${index + 1}`,
@@ -134,86 +78,51 @@ export const demoPackingItems: PackingItem[] = DEFAULT_PACKING_ITEMS.map((item, 
   created_at: new Date().toISOString(),
 }))
 
-
-
 export const demoExpenses: Expense[] = []
 
-
-
 export function getDemoState() {
-
   const stored = localStorage.getItem(DEMO_STATE_KEY)
 
   if (stored) {
-
     try {
-
       const parsed = JSON.parse(stored) as {
-
         checkIns: CheckIn[]
-
         announcements: Announcement[]
-
         packingItems: PackingItem[]
-
         expenses: Expense[]
-
         events: Event[]
-
         feedPosts?: FeedPost[]
         feedPostLikes?: { post_id: string; member_id: string }[]
         feedPostComments?: FeedPostComment[]
         memberVenmo?: Record<string, string | null>
-
       }
 
       return {
-
         ...parsed,
-
         feedPosts: parsed.feedPosts ?? [],
         feedPostLikes: parsed.feedPostLikes ?? [],
         feedPostComments: parsed.feedPostComments ?? [],
         memberVenmo: parsed.memberVenmo ?? {},
-
         expenses: parsed.expenses ?? [],
-
       }
-
     } catch {
-
       // fall through
-
     }
-
   }
 
   return {
-
     checkIns: [] as CheckIn[],
-
     announcements: [...demoAnnouncements],
-
     packingItems: [...demoPackingItems],
-
     expenses: [] as Expense[],
-
     events: [...demoEvents],
-
     feedPosts: [] as FeedPost[],
     feedPostLikes: [] as { post_id: string; member_id: string }[],
     feedPostComments: [] as FeedPostComment[],
     memberVenmo: {} as Record<string, string | null>,
-
   }
-
 }
-
-
 
 export function saveDemoState(state: ReturnType<typeof getDemoState>) {
-
   localStorage.setItem(DEMO_STATE_KEY, JSON.stringify(state))
-
 }
-

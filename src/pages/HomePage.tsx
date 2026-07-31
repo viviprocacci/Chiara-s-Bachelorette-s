@@ -5,6 +5,7 @@ import { useTrip } from '@/context/TripContext'
 import PageHeader from '@/components/layout/PageHeader'
 import EventCard from '@/components/schedule/EventCard'
 import { formatTime, timeUntil, formatDate } from '@/lib/storage'
+import { tripConfig } from '@/config/trip'
 
 export default function HomePage() {
   const {
@@ -41,8 +42,8 @@ export default function HomePage() {
   return (
     <div className="page-container">
       <PageHeader
-        title={`Hey, ${member?.display_name?.split(' ')[0] ?? 'babe'}`}
-        subtitle={today ? formatDate(today.date) : 'Mamma Mia in West Palm'}
+        title={`Hey, ${member?.display_name?.split(' ')[0] ?? tripConfig.fallbackNickname}`}
+        subtitle={today ? formatDate(today.date) : tripConfig.homeSubtitle}
       />
 
       <div className="scroll-content space-y-4">

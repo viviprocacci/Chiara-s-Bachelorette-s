@@ -1,4 +1,4 @@
-const CACHE = 'chiara-bach-v1'
+const CACHE = 'trip-hub-v1'
 const ASSETS = ['/', '/index.html', '/icons/icon.svg']
 
 self.addEventListener('install', (event) => {
@@ -29,7 +29,7 @@ self.addEventListener('fetch', (event) => {
 })
 
 self.addEventListener('push', (event) => {
-  const data = event.data?.json() ?? { title: 'Chiara Bachelorette', body: 'New update!' }
+  const data = event.data?.json() ?? { title: 'Trip update', body: 'New update!' }
   event.waitUntil(
     self.registration.showNotification(data.title ?? 'Update', {
       body: data.body ?? data.message,

@@ -1,23 +1,25 @@
 import type { AppSettings, SessionState } from '@/types'
 import { DEFAULT_SETTINGS } from '@/types'
+import { tripConfig } from '@/config/trip'
 
+const PREFIX = tripConfig.storagePrefix
 const STORAGE_VERSION = 'prod_v1'
-const SESSION_KEY = `chiara_bach_${STORAGE_VERSION}_session`
-const SETTINGS_KEY = `chiara_bach_${STORAGE_VERSION}_settings`
-const VISIT_KEY = `chiara_bach_${STORAGE_VERSION}_visits`
-const INSTALL_DISMISSED_KEY = `chiara_bach_${STORAGE_VERSION}_install_dismissed`
-const ONBOARDING_KEY = `chiara_bach_${STORAGE_VERSION}_onboarding`
-export const PUSH_SUB_KEY = `chiara_bach_${STORAGE_VERSION}_push_sub`
+const SESSION_KEY = `${PREFIX}_${STORAGE_VERSION}_session`
+const SETTINGS_KEY = `${PREFIX}_${STORAGE_VERSION}_settings`
+const VISIT_KEY = `${PREFIX}_${STORAGE_VERSION}_visits`
+const INSTALL_DISMISSED_KEY = `${PREFIX}_${STORAGE_VERSION}_install_dismissed`
+const ONBOARDING_KEY = `${PREFIX}_${STORAGE_VERSION}_onboarding`
+export const PUSH_SUB_KEY = `${PREFIX}_${STORAGE_VERSION}_push_sub`
 
 const LEGACY_KEYS = [
-  'chiara_bach_session',
-  'chiara_bach_settings',
-  'chiara_bach_visits',
-  'chiara_bach_install_dismissed',
-  'chiara_bach_onboarding',
-  'chiara_bach_push_sub',
-  'chiara_bach_demo_state',
-  'chiara_bach_demo_state_v2',
+  `${PREFIX}_session`,
+  `${PREFIX}_settings`,
+  `${PREFIX}_visits`,
+  `${PREFIX}_install_dismissed`,
+  `${PREFIX}_onboarding`,
+  `${PREFIX}_push_sub`,
+  `${PREFIX}_demo_state`,
+  `${PREFIX}_demo_state_v2`,
 ]
 
 /** Drop dev/test localStorage on first load after deploy. */

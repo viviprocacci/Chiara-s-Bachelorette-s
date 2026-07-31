@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { validateInvite, getAvailableMembers, joinTrip, isSupabaseConfigured } from '@/lib/api'
 import { setSession, getSession } from '@/lib/storage'
 import { DEMO_INVITE_CODE, DEMO_PIN } from '@/lib/demo-data'
+import { tripConfig } from '@/config/trip'
 import type { Trip, TripMember } from '@/types'
 
 function joinErrorMessage(err: unknown): string {
@@ -129,11 +130,11 @@ export default function JoinPage() {
             ✦
           </motion.div>
           <h1 className={`font-display font-bold text-[var(--palette-text)] ${step === 'name' ? 'text-2xl' : 'text-4xl'}`}>
-            Chiara's Bachelorette
+            {tripConfig.appName}
           </h1>
           {step !== 'name' && (
             <p className="mt-2 text-sm text-[var(--palette-text-muted)]">
-              West Palm Beach · July 10–12, 2026
+              {tripConfig.tagline}
             </p>
           )}
         </div>
@@ -153,7 +154,7 @@ export default function JoinPage() {
               <input
                 value={code}
                 onChange={(e) => setCode(e.target.value.toUpperCase())}
-                placeholder="CHIARA710"
+                placeholder={DEMO_INVITE_CODE}
                 className="w-full rounded-xl border border-white/60 bg-white/50 px-4 py-3 text-center font-display text-2xl font-bold tracking-widest outline-none focus:ring-2 focus:ring-[var(--palette-accent)]"
                 autoFocus
               />
@@ -200,7 +201,7 @@ export default function JoinPage() {
               </p>
               {members.length === 0 ? (
                 <p className="text-center text-sm text-[var(--palette-text-muted)]">
-                  No names on the guest list yet — ask Chiara to tap Settings → Restore names, or run{' '}
+                  No names on the guest list yet — ask {tripConfig.organizerName} to tap Settings → Restore names, or run{' '}
                   <code className="text-xs">008_restore_members.sql</code> in Supabase.
                 </p>
               ) : (
@@ -224,7 +225,7 @@ export default function JoinPage() {
                     </span>
                     {m.display_name}
                     {m.role === 'organizer' && (
-                      <span className="ml-1 text-[10px] font-normal text-[var(--palette-accent)]">✦ bride</span>
+                      <span className="ml-1 text-[10px] font-normal text-[var(--palette-accent)]">✦ {tripConfig.organizerBadge}</span>
                     )}
                   </motion.button>
                 ))}

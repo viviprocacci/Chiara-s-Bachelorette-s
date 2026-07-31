@@ -6,6 +6,7 @@ import { useOnboarding } from '@/components/layout/OnboardingOverlay'
 import PageHeader from '@/components/layout/PageHeader'
 import { requestPushNotifications } from '@/lib/api'
 import VenmoIcon from '@/components/expenses/VenmoIcon'
+import { tripConfig } from '@/config/trip'
 
 export default function SettingsPage() {
   const { member, settings, updateSettings, updateVenmoUsername, logout, isDemo, isOrganizer, restoreMembers } =
@@ -210,7 +211,7 @@ export default function SettingsPage() {
               <div className="flex-1">
                 <p className="text-sm font-medium">Restore guest list</p>
                 <p className="text-[10px] text-[var(--palette-text-muted)]">
-                  Bring back all 9 names if the join screen is empty
+                  Bring back the full guest list if the join screen is empty
                 </p>
               </div>
             </div>
@@ -229,8 +230,8 @@ export default function SettingsPage() {
 
         <div className="glass-card p-4 text-center">
           <Sparkles size={24} className="mx-auto text-[var(--palette-accent)]" />
-          <p className="mt-2 font-display text-lg font-semibold">Chiara's Bachelorette</p>
-          <p className="text-xs text-[var(--palette-text-muted)]">West Palm Beach · July 10–12, 2026</p>
+          <p className="mt-2 font-display text-lg font-semibold">{tripConfig.appName}</p>
+          <p className="text-xs text-[var(--palette-text-muted)]">{tripConfig.tagline}</p>
         </div>
 
         <button

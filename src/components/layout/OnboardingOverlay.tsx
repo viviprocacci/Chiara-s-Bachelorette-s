@@ -4,6 +4,7 @@ import { Sparkles, Calendar, Camera, Luggage, DollarSign, Receipt } from 'lucide
 import { useTrip } from '@/context/TripContext'
 import { hasCompletedOnboarding, markOnboardingComplete } from '@/lib/storage'
 import VenmoIcon from '@/components/expenses/VenmoIcon'
+import { tripConfig } from '@/config/trip'
 
 type OnboardingStep = {
   headline: (name: string) => string
@@ -12,35 +13,35 @@ type OnboardingStep = {
   venmoInput?: boolean
 }
 
-function getSteps(isBride: boolean): OnboardingStep[] {
+function getSteps(isOrganizer: boolean): OnboardingStep[] {
   return [
     {
-      headline: (name) => (isBride ? `Hey, ${name}! ✨` : `Hey, ${name}!`),
-      body: isBride
-        ? "It's your bachelorette — here's your trip hub for the weekend."
+      headline: (name) => (isOrganizer ? `Hey, ${name}! ✨` : `Hey, ${name}!`),
+      body: isOrganizer
+        ? tripConfig.organizerWelcome
         : "Welcome to the trip hub — here's a quick tour.",
       icons: [Sparkles],
     },
     {
       headline: () => 'Your schedule',
-      body: isBride
-        ? "See the full weekend plan and check in to events with the girls."
+      body: isOrganizer
+        ? `See the full weekend plan and check in to events with ${tripConfig.groupNickname}.`
         : "See what's on each day and check in to events (I'm in / running late / skipping).",
       icons: [Calendar],
     },
     {
       headline: () => 'Feed & photos',
-      body: isBride
+      body: isOrganizer
         ? 'Share the memories and keep everyone posted with trip announcements.'
         : 'Share moments and see trip announcements in real time.',
       icons: [Camera],
     },
     {
-      headline: () => (isBride ? 'Pack & the receipt' : 'Pack & split'),
-      body: isBride
+      headline: () => (isOrganizer ? 'Pack & the receipt' : 'Pack & split'),
+      body: isOrganizer
         ? 'Everyone can check the packing list and add expenses on Split — see who owes what at a glance.'
         : 'Check off shared gear or add private items only you see — plus split expenses on Split.',
-      icons: isBride ? [Luggage, Receipt] : [Luggage, DollarSign],
+      icons: isOrganizer ? [Luggage, Receipt] : [Luggage, DollarSign],
     },
     {
       headline: () => 'Link Venmo',
@@ -71,7 +72,7 @@ function OnboardingOverlay({ onFinish }: { onFinish: () => void }) {
   const [saving, setSaving] = useState(false)
   const steps = useMemo(() => getSteps(isOrganizer), [isOrganizer])
 
-  const firstName = member?.display_name?.split(' ')[0] ?? 'babe'
+  const firstName = member?.display_name?.split(' ')[0] ?? tripConfig.fallbackNickname
   const current = steps[step]
   const isLast = step === steps.length - 1
 
